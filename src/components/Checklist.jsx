@@ -1,12 +1,14 @@
 // Shows which things the inspector asked for are already on the map
 export default function Checklist({ data }) {
-  const has = (kind) => data.items.some((i) => i.kind === kind);
+  const items = data.items;
+  const some = (test) => items.some(test);
   const rows = [
-    ['Field outline drawn', !!data.field],
+    ['My field drawn', some((i) => i.type === 'field')],
     ['Scale bar and north arrow (automatic)', true],
-    ['Neighbouring crops added (organic / not organic)', has('organic') || has('conventional')],
-    ['Other activities / roads added', has('activity') || has('road')],
-    ['Separation measures added (distance + barrier)', data.items.some((i) => i.kind === 'buffer' || (i.dist && i.barrier))],
+    ['Neighbouring crops added (organic / not organic)', some((i) => (i.type === 'area' || i.type === 'label') && i.status !== 'other')],
+    ['Other activities / roads added (stickers or labels)', some((i) => i.type === 'sticker' || (i.type === 'label' && i.status === 'other'))],
+    ['Boundaries drawn (fence, hedge, canal...)', some((i) => i.type === 'line')],
+    ['Distances shown in metres', some((i) => i.type === 'measure')],
     ['Wind and land shape filled in', !!(data.wind && data.terrain)]
   ];
   return (
