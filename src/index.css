@@ -15,3 +15,4 @@
   .tag { font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 4px; background: #fff; border: 2px solid; white-space: nowrap; }
   .north { background: #fff; padding: 4px 10px; border-radius: 6px; font-weight: 700; text-align: center; }
   @media print { #panel { display: none; } #app { display: block; } }
+  .gps-btn { background: #fff; color: #222; border: 2px solid rgba(0, 0, 0, 0.3); padding: 6px 10px; font-weight: 600; }
